@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>年夜饭邀请函</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --red: #c0392b;
+    --red-deep: #8e2418;
+    --gold: #e8b95c;
+    --gold-light: #f6d98a;
+    --cream: #fff8ec;
+    --ink: #3d2b22;
+    --muted: #9a8371;
+    --green: #5a8a5f;
+    --gray: #9a8371;
+  }
+
+  html, body { min-height: 100%; }
+  body {
+    font-family: "Noto Serif SC", "Songti SC", serif;
+    background:
+      radial-gradient(circle at 15% 12%, rgba(232,185,92,.18), transparent 40%),
+      radial-gradient(circle at 88% 85%, rgba(192,57,43,.25), transparent 45%),
+      linear-gradient(165deg, #2a1414 0%, #4a1d18 45%, #2a1414 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 28px 16px 50px;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #fireworks {
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 50;
+  }
+
+  .invite {
+    position: relative; width: 100%; max-width: 430px;
+    background: var(--cream); border-radius: 26px;
+    box-shadow: 0 30px 70px rgba(0,0,0,.5), inset 0 0 0 1px rgba(232,185,92,.4);
+    overflow: hidden; animation: rise .7s ease both; z-index: 2;
+  }
+  @keyframes rise {
+    from { transform: translateY(24px); opacity: 0; }
+    to   { transform: translateY(0);    opacity: 1; }
+  }
+
+  .top-band {
+    background:
+      radial-gradient(circle at 50% 0%, rgba(246,217,138,.25), transparent 60%),
+      linear-gradient(160deg, var(--red) 0%, var(--red-deep) 100%);
+    color: #fff; text-align: center;
+    padding: 34px 24px 28px; position: relative; overflow: hidden;
+  }
+  .top-band::before { content: "🍜"; position: absolute; top: 18px; left: 22px; font-size: 22px; opacity: .8; }
+  .top-band::after  { content: "🍻"; position: absolute; top: 18px; right: 22px; font-size: 22px; opacity: .8; }
+
+  .seal {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 62px; height: 62px; border: 2px solid rgba(255,255,255,.75);
+    border-radius: 50%; font-size: 30px; margin-bottom: 12px;
+    background: rgba(255,255,255,.12);
+  }
+  .kicker { font-family: "Noto Sans SC", sans-serif; letter-spacing: .4em; font-size: 12px; opacity: .9; margin-bottom: 8px; }
+  .title { font-size: 30px; font-weight: 900; letter-spacing: .18em; text-shadow: 0 2px 10px rgba(0,0,0,.2); }
+  .subtitle { margin-top: 10px; font-family: "Noto Sans SC", sans-serif; font-size: 13px; letter-spacing: .18em; opacity: .92; }
+
+  .body {
+    padding: 30px 26px 24px;
+    background: repeating-linear-gradient(0deg, transparent, transparent 34px, rgba(232,185,92,.08) 35px), var(--cream);
+  }
+
+  .greeting { text-align: center; font-size: 17px; font-weight: 700; color: var(--red); margin-bottom: 18px; letter-spacing: .12em; }
+  .lead { font-size: 15.5px; line-height: 2.05; text-align: justify; text-indent: 2em; }
+  .lead .hl { color: var(--red); font-weight: 700; }
+
+  .info { margin-top: 24px; border-top: 1px dashed rgba(232,185,92,.55); padding-top: 20px; display: flex; flex-direction: column; gap: 16px; }
+  .info-row { display: flex; align-items: flex-start; gap: 14px; }
+  .info-icon { flex: 0 0 42px; height: 42px; border-radius: 12px; background: #fbeed3; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+  .info-label { font-family: "Noto Sans SC", sans-serif; font-size: 12px; color: var(--muted); letter-spacing: .2em; margin-bottom: 4px; }
+  .info-value { font-size: 16px; font-weight: 600; line-height: 1.5; }
+
+  .roster { margin-top: 26px; }
+  .roster-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .roster-title { font-size: 16px; font-weight: 700; color: var(--red); letter-spacing: .15em; }
+  .roster-count { font-family: "Noto Sans SC", sans-serif; font-size: 13px; color: var(--muted); }
+
+  .guest-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+  .guest {
+    border: 1.5px solid rgba(232,185,92,.4); border-radius: 16px;
+    padding: 13px 8px; background: #fff; text-align: center; transition: all .25s ease;
+  }
+  .guest.yes { border-color: var(--gold); background: linear-gradient(160deg, #fff6e2, #fdeecb); box-shadow: 0 6px 16px rgba(232,185,92,.25); }
+  .guest.no  { border-color: #d8c9bd; background: #f4f0ec; }
+  .guest-no {
+    width: 40px; height: 40px; margin: 0 auto 6px; border-radius: 12px;
+    background: #fbeed3; display: flex; align-items: center; justify-content: center;
+    font-size: 22px; line-height: 1;
+  }
+  .guest.no .guest-no { background: #ece5df; }
+  .guest-name { font-size: 14px; font-weight: 600; margin-bottom: 4px; word-break: break-all; min-height: 18px; }
+  .guest-status { font-family: "Noto Sans SC", sans-serif; font-size: 11px; color: var(--muted); letter-spacing: .05em; }
+  .guest.yes .guest-status { color: var(--green); font-weight: 600; }
+  .guest.no  .guest-status { color: var(--gray); }
+
+  .rsvp-box { margin-top: 26px; background: #fff; border: 1.5px dashed rgba(192,57,43,.35); border-radius: 18px; padding: 20px 18px; }
+  .rsvp-title { font-size: 15px; font-weight: 700; margin-bottom: 12px; letter-spacing: .1em; }
+  .nick-row { display: flex; gap: 10px; margin-bottom: 14px; }
+  .nick-input {
+    flex: 1; border: 1.5px solid #e8d9c2; border-radius: 12px; padding: 12px 14px;
+    font-family: "Noto Sans SC", sans-serif; font-size: 15px; background: #fdf9f1; color: var(--ink);
+    outline: none; transition: border .2s ease;
+  }
+  .nick-input:focus { border-color: var(--gold); }
+  .nick-input::placeholder { color: #bba892; }
+
+  .btn-row { display: flex; gap: 12px; }
+  .btn {
+    flex: 1; border: none; border-radius: 999px; padding: 13px 10px;
+    font-family: "Noto Sans SC", sans-serif; font-size: 15px; font-weight: 700;
+    letter-spacing: .12em; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease, opacity .2s;
+  }
+  .btn-yes { color: #fff; background: linear-gradient(135deg, var(--red), var(--red-deep)); box-shadow: 0 10px 22px rgba(192,57,43,.35); }
+  .btn-no  { color: var(--gray); background: #f0ebe5; border: 1.5px solid #ddd2c7; box-shadow: none; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:disabled { opacity: .55; cursor: default; transform: none; }
+
+  .closing { margin-top: 26px; text-align: center; font-size: 15px; line-height: 2; }
+  .closing .wish { color: var(--gold); letter-spacing: .25em; font-size: 13px; margin-bottom: 6px; }
+
+  .note { margin-top: 14px; text-align: center; font-family: "Noto Sans SC", sans-serif; font-size: 12px; color: var(--muted); letter-spacing: .06em; line-height: 1.7; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 44px; transform: translateX(-50%) translateY(20px);
+    background: rgba(61,43,34,.95); color: #fff; padding: 12px 22px; border-radius: 14px;
+    font-family: "Noto Sans SC", sans-serif; font-size: 14px; letter-spacing: .08em;
+    opacity: 0; pointer-events: none; transition: all .3s ease; z-index: 60;
+    box-shadow: 0 10px 30px rgba(0,0,0,.3); max-width: 82%; text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .inner-border { position: absolute; inset: 10px; border: 1px solid rgba(232,185,92,.4); border-radius: 18px; pointer-events: none; }
+</style>
+</head>
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<main class="invite">
+  <div class="inner-border"></div>
+
+  <header class="top-band">
+    <div class="seal">🍲</div>
+    <div class="kicker">REUNION DINNER</div>
+    <h1 class="title">年夜饭邀请函</h1>
+    <div class="subtitle">— 岁末团圆 · 围炉夜话 —</div>
+  </header>
+
+  <section class="body">
+    <div class="greeting">致 各 位 室 友</div>
+
+    <p class="lead">
+      岁末天寒，灯火可亲。谨定于 <span class="hl">12月30日晚</span>，
+      备下薄席，恭请<span class="hl">六位室友</span>围桌相聚。
+      暖菜热汤，清茶闲话，把这一年的光景聊上一聊。
+      盼诸位拨冗赴约，若蒙应允，在下不胜欢喜。
+    </p>
+
+    <div class="info">
+      <div class="info-row">
+        <div class="info-icon">🕖</div>
+        <div>
+          <div class="info-label">TIME · 时间</div>
+          <div class="info-value">12月30日 晚上</div>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">👥</div>
+        <div>
+          <div class="info-label">PEOPLE · 人数</div>
+          <div class="info-value">室友 6 人 · 围桌而坐</div>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">🥘</div>
+        <div>
+          <div class="info-label">FEAST · 宴饮</div>
+          <div class="info-value">热菜 · 小食 · 清茶 · 闲谈</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="roster">
+      <div class="roster-head">
+        <div class="roster-title">回应名单</div>
+        <div class="roster-count" id="countText">已赴约 0 / 6</div>
+      </div>
+      <div class="guest-grid" id="guestGrid"></div>
+    </div>
+
+    <div class="rsvp-box">
+      <div class="rsvp-title">✍️ 留下昵称，回执去向</div>
+      <div class="nick-row">
+        <input type="text" class="nick-input" id="nickInput" maxlength="10" placeholder="输入你的昵称 / 代号">
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-yes" id="btnYes">欣然赴约 🎉</button>
+        <button class="btn btn-no" id="btnNo">暂难赴约 😊</button>
+      </div>
+    </div>
+
+    <div class="closing">
+      <div class="wish">· 静候佳音 · 不见不散 ·</div>
+      盼君回音，订位点菜便等大家一句话。
+    </div>
+
+    <div class="note">名单已云端共享，打开本帖即可看到彼此回应。</div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  var SLOT_COUNT = 6;
+  var LS_ME  = "roommate_dinner_me_v2";
+
+  /* ===== 云端数据库（Supabase PostgREST）===== */
+  var CLOUD = {
+    url: "https://br-ample-oryx-4001ba7c.supabase.aidap-global.cn-shanghai.volces.com",
+    anonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS1wbGF0Zm9ybSIsInJvbGUiOiJhbm9uIiwiZXhwIjozNjk1ODY4MDkxfQ.YzT0-mzd6YPZkSlGOKSqoISnSlTmo9C5ju6tFdeOi0U",
+    table: "rsvp"
+  };
+
+  var records = [];
+  var busy = false;
+  var SLOT_ICONS = ["🐰", "🐱", "🐻", "🐼", "🦊", "🐨"];
+
+  var grid = document.getElementById("guestGrid");
+  var countText = document.getElementById("countText");
+  var nickInput = document.getElementById("nickInput");
+  var btnYes = document.getElementById("btnYes");
+  var btnNo = document.getElementById("btnNo");
+  var toast = document.getElementById("toast");
+
+  function getMe() { try { return localStorage.getItem(LS_ME) || ""; } catch (e) { return ""; } }
+  function setMe(n) { try { localStorage.setItem(LS_ME, n); } catch (e) {} }
+
+  function render() {
+    grid.innerHTML = "";
+    var yes = 0;
+    var total = Math.min(records.length, SLOT_COUNT);
+    for (var i = 0; i < SLOT_COUNT; i++) {
+      var g = i < total ? records[i] : null;
+      var card = document.createElement("div");
+      card.className = "guest" + (g ? " " + g.status : "");
+      var no = document.createElement("div");
+      no.className = "guest-no";
+      no.textContent = SLOT_ICONS[i];
+
+      var name = document.createElement("div");
+      name.className = "guest-name";
+      name.textContent = g ? g.nick : "待回应";
+
+      var status = document.createElement("div");
+      status.className = "guest-status";
+      if (!g) status.textContent = "待回应";
+      else if (g.status === "yes") { status.textContent = "✅ 已赴约"; yes++; }
+      else status.textContent = "🙅 暂难赴约";
+
+      card.appendChild(no); card.appendChild(name); card.appendChild(status);
+      grid.appendChild(card);
+    }
+    countText.textContent = "已赴约 " + yes + " / " + SLOT_COUNT;
+
+    var myNick = getMe();
+    var already = myNick && records.some(function (g) { return g.nick === myNick; });
+    if (already) {
+      btnYes.disabled = btnNo.disabled = true;
+      nickInput.disabled = true;
+      nickInput.value = myNick;
+    } else {
+      btnYes.disabled = btnNo.disabled = busy;
+      nickInput.disabled = busy;
+    }
+  }
+
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add("show");
+    setTimeout(function () { toast.classList.remove("show"); }, 2400);
+  }
+
+  function cloudHeaders() {
+    return {
+      apikey: CLOUD.anonKey,
+      Authorization: "Bearer " + CLOUD.anonKey
+    };
+  }
+
+  async function loadCloud() {
+    var r = await fetch(CLOUD.url + "/rest/v1/" + CLOUD.table + "?select=nick,status,created_at&order=created_at.asc", {
+      headers: cloudHeaders()
+    });
+    if (!r.ok) throw new Error("load HTTP " + r.status);
+    var data = await r.json();
+    records = (Array.isArray(data) ? data : []).slice(0, SLOT_COUNT);
+  }
+
+  async function submitCloud(nick, status) {
+    var r = await fetch(CLOUD.url + "/rest/v1/" + CLOUD.table, {
+      method: "POST",
+      headers: Object.assign(cloudHeaders(), {
+        "Content-Type": "application/json",
+        Prefer: "return=representation"
+      }),
+      body: JSON.stringify([{ nick: nick, status: status }])
+    });
+    if (!r.ok) throw new Error("submit HTTP " + r.status);
+  }
+
+  async function respond(status) {
+    var nick = nickInput.value.trim();
+    if (!nick) { showToast("请先留下昵称代号"); nickInput.focus(); return; }
+    if (records.some(function (g) { return g.nick === nick; })) { showToast("这个昵称已经有人用啦"); return; }
+    if (records.length >= SLOT_COUNT) { showToast("6 个名额都已回应"); return; }
+
+    busy = true; render();
+    try {
+      await submitCloud(nick, status);
+      setMe(nick);
+      await loadCloud();
+      render();
+      if (status === "yes") {
+        launchFireworks();
+        showToast("已记下「" + nick + "」，静候相聚！🎆");
+      } else {
+        showToast("好的「" + nick + "」，此次先记下，下次再约～");
+      }
+    } catch (e) {
+      showToast("网络不给力，稍后再试");
+    }
+    busy = false; render();
+  }
+
+  btnYes.addEventListener("click", function () { respond("yes"); });
+  btnNo.addEventListener("click", function () { respond("no"); });
+
+  async function refresh() {
+    try { await loadCloud(); render(); } catch (e) { /* 静默轮询失败 */ }
+  }
+
+  /* ===== 烟花特效 ===== */
+  var canvas = document.getElementById("fireworks");
+  var ctx = canvas.getContext("2d");
+  var particles = [];
+  var W, H;
+  function resize() { W = canvas.width = innerWidth; H = canvas.height = innerHeight; }
+  resize(); addEventListener("resize", resize);
+
+  var COLORS = ["#ffd76a", "#ff6b57", "#ffe9a8", "#e8b95c", "#ff9a76", "#fff3d0"];
+  function explode(x, y) {
+    var count = 60 + Math.floor(Math.random() * 30);
+    var base = COLORS[Math.floor(Math.random() * COLORS.length)];
+    for (var i = 0; i < count; i++) {
+      var angle = (Math.PI * 2 * i) / count;
+      var speed = 2 + Math.random() * 4;
+      particles.push({
+        x: x, y: y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
+        life: 1, decay: 0.012 + Math.random() * 0.012,
+        color: Math.random() < 0.3 ? COLORS[Math.floor(Math.random()*COLORS.length)] : base,
+        size: 2 + Math.random() * 2
+      });
+    }
+  }
+  function launchFireworks() {
+    [{x:.3,y:.28,d:0},{x:.7,y:.22,d:180},{x:.5,y:.18,d:360}].forEach(function (b) {
+      setTimeout(function () { explode(W * b.x, H * b.y); }, b.d);
+    });
+  }
+  function tick() {
+    ctx.clearRect(0, 0, W, H);
+    particles = particles.filter(function (p) { return p.life > 0; });
+    particles.forEach(function (p) {
+      p.x += p.vx; p.y += p.vy; p.vy += 0.04; p.vx *= 0.99; p.life -= p.decay;
+      ctx.globalAlpha = Math.max(p.life, 0);
+      ctx.fillStyle = p.color;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(tick);
+  }
+  tick();
+
+  refresh();
+  setInterval(refresh, 5000);
+})();
+</script>
+</body>
+</html>
